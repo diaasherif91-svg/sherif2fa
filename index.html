@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,18 +7,25 @@
   <meta name="referrer" content="no-referrer">
   <title>Elsherif Store - 2FA</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M18 20h28v8H28v5h15v8H28v3h20v8H18z' fill='white'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #00040d;
-      --panel: #061426;
-      --ink: #e9f9ff;
-      --muted: #8fcfed;
-      --line: rgba(0, 216, 255, 0.34);
+      --bg: #020814;
+      --panel: rgba(7, 20, 38, 0.86);
+      --panel-inner: rgba(3, 14, 29, 0.92);
+      --ink: #f3fbff;
+      --muted: #93bed7;
+      --subtle: #78a3be;
+      --line: rgba(0, 216, 255, 0.16);
+      --line-strong: rgba(0, 216, 255, 0.42);
       --primary: #00d8ff;
-      --primary-dark: #008cff;
-      --success: #16a34a;
-      --danger: #ff3b6b;
-      --shadow: 0 0 38px rgba(0, 216, 255, 0.38);
+      --primary-dark: #007eff;
+      --success: #10d884;
+      --warning: #f59e0b;
+      --danger: #ff4d6d;
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.56), 0 0 48px rgba(0, 174, 255, 0.12);
     }
 
     * {
@@ -27,690 +34,376 @@
 
     body {
       margin: 0;
-      min-height: 100vh;
-      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100svh;
+      font-family: "Cairo", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(circle at 14% 8%, rgba(0, 168, 255, 0.16), transparent 30%),
-        radial-gradient(circle at 82% 84%, rgba(0, 64, 180, 0.18), transparent 36%),
-        linear-gradient(135deg, #00040d 0%, #020b22 50%, #00112d 100%),
-        var(--bg);
+        radial-gradient(ellipse 68% 44% at 50% -6%, rgba(0, 184, 255, 0.22), transparent 64%),
+        radial-gradient(ellipse 46% 38% at 92% 18%, rgba(37, 99, 235, 0.18), transparent 60%),
+        radial-gradient(ellipse 44% 38% at 8% 82%, rgba(0, 216, 255, 0.12), transparent 62%),
+        linear-gradient(160deg, #020713 0%, #041024 48%, #020a1b 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 36px 20px 44px;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
+    /* Subtle architectural grid */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
       pointer-events: none;
-      opacity: 0.20;
+      opacity: 0.16;
       background-image:
-        linear-gradient(rgba(0, 172, 255, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 172, 255, 0.045) 1px, transparent 1px);
-      background-size: 36px 36px;
-      mask-image: linear-gradient(to bottom, black, transparent 85%);
+        linear-gradient(rgba(0, 200, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 200, 255, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, black 35%, transparent 90%);
+      z-index: 0;
     }
 
+    /* Soft ambient security aura */
     body::after {
       content: '';
       position: fixed;
-      inset: 0 0 auto;
-      height: 38vh;
+      top: -140px;
+      left: 50%;
+      width: min(860px, 120vw);
+      height: 360px;
+      transform: translateX(-50%);
       pointer-events: none;
       z-index: 0;
-      opacity: 0.42;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 360'%3E%3Cg fill='none' stroke='%237af5ff' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='72 34 130 78 103 91 188 150 149 160 232 232' stroke-width='4' opacity='.72'/%3E%3Cpolyline points='130 78 174 82 151 112' stroke-width='2.5' opacity='.48'/%3E%3Cpolyline points='788 0 737 62 766 70 698 132 735 140 648 214' stroke-width='4' opacity='.62'/%3E%3Cpolyline points='737 62 690 66 714 97' stroke-width='2.5' opacity='.42'/%3E%3Cpolyline points='1088 48 1028 100 1058 112 982 172 1016 184 932 252' stroke-width='3.5' opacity='.52'/%3E%3C/g%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: top center;
-      background-size: cover;
-      filter: drop-shadow(0 0 12px rgba(0, 216, 255, 0.86)) drop-shadow(0 0 34px rgba(0, 92, 255, 0.46));
-      animation: sky-lightning 5.6s ease-in-out infinite;
+      background:
+        radial-gradient(circle at 35% 45%, rgba(0, 216, 255, 0.18), transparent 55%),
+        radial-gradient(circle at 65% 50%, rgba(37, 99, 235, 0.20), transparent 58%);
+      filter: blur(52px);
+      animation: ambient-drift 10s ease-in-out infinite alternate;
     }
 
-    @keyframes sky-lightning {
-      0%, 100% {
-        opacity: 0.20;
+    @keyframes ambient-drift {
+      0% {
+        opacity: 0.72;
+        transform: translateX(-50%) scale(1);
       }
-      44% {
-        opacity: 0.42;
-      }
-      48% {
-        opacity: 0.86;
-      }
-      51% {
-        opacity: 0.30;
-      }
-      56% {
-        opacity: 0.58;
+      100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.06);
       }
     }
 
     main {
-      width: min(100%, 560px);
+      width: min(100%, 660px);
       position: relative;
       z-index: 1;
     }
 
+    /* Compact, focused Hero */
     .brand {
       text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .eyebrow {
-      width: fit-content;
-      margin: 0 auto 14px;
-      padding: 7px 11px;
-      border: 1px solid rgba(0, 216, 255, 0.32);
-      border-radius: 999px;
-      background: rgba(0, 216, 255, 0.10);
-      color: #9fefff;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      margin-bottom: 22px;
     }
 
     .logo {
-      width: 62px;
-      height: 62px;
-      margin: 0 auto 16px;
-      border-radius: 18px;
-      background: #031a2f;
-      color: white;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #00d8ff 0%, #0066ff 100%);
+      color: #fff;
       display: grid;
       place-items: center;
-      font-size: 25px;
-      font-weight: 800;
-      border: 1px solid rgba(0, 216, 255, 0.78);
-      box-shadow: 0 0 28px rgba(0, 216, 255, 0.76), inset 0 0 20px rgba(0, 140, 255, 0.22);
-      letter-spacing: 0;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 34px;
-      line-height: 1.15;
-      letter-spacing: 0;
-      text-shadow: 0 0 22px rgba(0, 216, 255, 0.70);
-    }
-
-    .subtitle {
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: 17px;
-    }
-
-    .panel {
-      background: linear-gradient(145deg, rgba(6, 28, 50, 0.96), rgba(2, 11, 24, 0.98));
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-      padding: 28px;
-      backdrop-filter: blur(18px);
-    }
-
-    label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-    }
-
-    input {
-      width: 100%;
-      min-height: 48px;
-      border: 1px solid rgba(0, 216, 255, 0.46);
-      border-radius: 12px;
-      padding: 0 14px;
-      font-size: 16px;
-      outline: none;
-      color: var(--ink);
-      background: #020d1d;
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-      letter-spacing: 0.02em;
-    }
-
-    input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(0, 216, 255, 0.18), 0 0 24px rgba(0, 216, 255, 0.42);
-    }
-
-    button {
-      min-height: 48px;
-      border: 0;
-      border-radius: 12px;
-      padding: 0 16px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      background: var(--primary);
-      color: white;
-      box-shadow: 0 0 18px rgba(0, 216, 255, 0.58);
-      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
-      white-space: nowrap;
-    }
-
-    button:hover {
-      background: var(--primary-dark);
-      box-shadow: 0 0 28px rgba(0, 216, 255, 0.78);
-      transform: translateY(-1px);
-    }
-
-    button.secondary {
-      background: rgba(0, 216, 255, 0.12);
-      color: #c8f6ff;
-      border: 1px solid rgba(0, 216, 255, 0.34);
-      box-shadow: none;
-    }
-
-    button.secondary:hover {
-      background: rgba(0, 216, 255, 0.22);
-    }
-
-    .actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-
-    .social-links {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .whatsapp-link {
-      width: 100%;
-      min-height: 50px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: #edfff7;
-      background: #00c46f;
-      border: 1px solid rgba(31, 255, 154, 0.72);
-      box-shadow: 0 0 22px rgba(31, 255, 154, 0.46);
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: 800;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-    }
-
-    .whatsapp-link:hover {
-      background: #00e682;
-      box-shadow: 0 0 30px rgba(31, 255, 154, 0.64);
-      transform: translateY(-1px);
-    }
-
-    .facebook-link {
-      width: 100%;
-      min-height: 50px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: #e9fbff;
-      background: #008cff;
-      border: 1px solid rgba(0, 216, 255, 0.72);
-      box-shadow: 0 0 22px rgba(0, 216, 255, 0.54);
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: 800;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-    }
-
-    .facebook-link:hover {
-      background: #00b8ff;
-      box-shadow: 0 0 30px rgba(0, 216, 255, 0.76);
-      transform: translateY(-1px);
-    }
-
-    .telegram-link {
-      width: 100%;
-      min-height: 50px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: #e9fbff;
-      background: #0ea5e9;
-      border: 1px solid rgba(56, 189, 248, 0.72);
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.50);
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: 800;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-    }
-
-    .telegram-link:hover {
-      background: #38bdf8;
-      box-shadow: 0 0 30px rgba(56, 189, 248, 0.68);
-      transform: translateY(-1px);
-    }
-
-    .whatsapp-icon,
-    .facebook-icon,
-    .telegram-icon {
-      width: 22px;
-      height: 22px;
-      display: inline-block;
-    }
-
-    .code-card {
-      margin-top: 24px;
-      border: 1px solid var(--line);
-      background: #020f22;
-      border-radius: 16px;
-      padding: 22px;
-      text-align: center;
-      box-shadow: inset 0 0 28px rgba(0, 216, 255, 0.16);
-      cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .code-card:has(.code:not(.empty)):hover {
-      border-color: rgba(0, 216, 255, 0.76);
-      transform: translateY(-1px);
-    }
-
-    .code {
-      min-height: 61px;
-      font-size: 52px;
-      line-height: 1;
-      font-weight: 800;
-      letter-spacing: 8px;
-      font-variant-numeric: tabular-nums;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow-wrap: anywhere;
-      color: #e9fbff;
-      text-shadow: 0 0 24px rgba(0, 216, 255, 0.78);
-    }
-
-    .empty {
-      color: var(--muted);
-      font-size: 16px;
-      letter-spacing: 0;
-      font-weight: 600;
-    }
-
-    .timer-wrap {
-      margin: 18px auto 0;
-      height: 8px;
-      max-width: 360px;
-      border-radius: 999px;
-      background: rgba(143, 183, 214, 0.20);
-      overflow: hidden;
-    }
-
-    .timer {
-      height: 100%;
-      width: 0%;
-      background: var(--success);
-      border-radius: inherit;
-      transition: width 0.25s linear, background 0.25s ease;
-    }
-
-    .status {
-      min-height: 22px;
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 14px;
-      text-align: center;
-    }
-
-    .status.error {
-      color: var(--danger);
-      font-weight: 700;
-    }
-
-    .footnote {
-      margin: 18px 0 0;
-      color: var(--muted);
-      text-align: center;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .compat {
-      margin-top: 22px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    @media (max-width: 520px) {
-      body {
-        padding: 18px;
-        align-items: flex-start;
-        background:
-          radial-gradient(circle at 50% -8%, rgba(0, 95, 190, 0.12), transparent 34%),
-          linear-gradient(150deg, #00030a 0%, #010818 54%, #000b1f 100%);
-      }
-
-      body::before {
-        opacity: 0.10;
-      }
-
-      body::after {
-        opacity: 0.18;
-        height: 30vh;
-      }
-
-      h1 {
-        font-size: 29px;
-      }
-
-      .panel {
-        padding: 20px;
-      }
-
-      .field-row {
-        grid-template-columns: 1fr;
-      }
-
-      .social-links {
-        grid-template-columns: 1fr;
-      }
-
-      button {
-        width: 100%;
-      }
-
-      .code {
-        font-size: 40px;
-        letter-spacing: 5px;
-      }
-    }
-
-    /* 2026 interface */
-    :root {
-      --bg: #00040d;
-      --panel: #071426;
-      --ink: #f2fbff;
-      --muted: #8fbfda;
-      --line: rgba(0, 216, 255, 0.18);
-      --primary: #00d8ff;
-      --primary-dark: #008cff;
-      --success: #00d8ff;
-      --danger: #ff647c;
-      --shadow: 0 30px 90px rgba(0, 0, 0, 0.50), 0 0 52px rgba(0, 216, 255, 0.16);
-    }
-
-    body {
-      min-height: 100svh;
-      padding: 40px 20px;
-      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at 50% -10%, rgba(0, 172, 255, 0.20), transparent 38%),
-        radial-gradient(circle at 100% 100%, rgba(0, 68, 190, 0.20), transparent 36%),
-        radial-gradient(circle at 8% 74%, rgba(0, 136, 255, 0.09), transparent 28%),
-        linear-gradient(145deg, #00040d 0%, #020b22 50%, #00112d 100%);
-    }
-
-    body::before {
-      opacity: 0.18;
-      background-size: 48px 48px;
-    }
-
-    main {
-      width: min(100%, 620px);
-    }
-
-    .brand {
-      margin-bottom: 20px;
-    }
-
-    .logo {
-      width: 72px;
-      height: 72px;
-      margin-bottom: 14px;
-      border: 1px solid rgba(0, 216, 255, 0.42);
-      border-radius: 22px;
-      background: linear-gradient(145deg, #00d8ff, #006dff);
-      box-shadow: 0 18px 48px rgba(0, 216, 255, 0.38), inset 0 1px rgba(255, 255, 255, 0.28);
-      font-size: 0;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 16px 40px rgba(0, 172, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .logo svg {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 14px;
-      padding: 7px 12px;
-      border: 1px solid rgba(0, 216, 255, 0.28);
+      margin: 0 auto 10px;
+      padding: 5px 14px;
+      border: 1px solid rgba(0, 216, 255, 0.26);
       border-radius: 999px;
-      background: rgba(0, 216, 255, 0.09);
-      color: #8eefff;
-      font-size: 10px;
-      letter-spacing: 0.14em;
+      background: rgba(0, 216, 255, 0.08);
+      color: #9aefff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
     }
 
     .eyebrow::before {
       content: '';
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: #00d8ff;
-      box-shadow: 0 0 14px rgba(0, 216, 255, 0.95);
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
     }
 
     h1 {
-      font-size: clamp(30px, 7vw, 43px);
-      letter-spacing: -0.045em;
-      text-shadow: none;
+      margin: 0;
+      font-size: clamp(28px, 6.2vw, 38px);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      direction: ltr;
+      unicode-bidi: isolate;
     }
 
     h1 span {
-      color: #00d8ff;
-    }
-
-    .product-name {
-      margin: 7px 0 0;
-      color: #d9f7ff;
-      font-size: 15px;
-      font-weight: 650;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      background: linear-gradient(135deg, #5cefff, #00a2ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .subtitle {
-      max-width: 430px;
-      margin: 10px auto 0;
+      max-width: 460px;
+      margin: 8px auto 0;
       color: var(--muted);
-      font-size: 16px;
-      line-height: 1.6;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.65;
     }
 
-    .tagline {
-      margin: 12px auto 0;
-      color: #8eefff;
-      font-size: 18px;
-      font-weight: 800;
-      text-shadow: 0 0 18px rgba(0, 216, 255, 0.38);
-    }
-
+    /* Main Glass Panel */
     .panel {
-      padding: 10px;
-      border-color: var(--line);
-      border-radius: 30px;
-      background: rgba(5, 18, 34, 0.88);
-      box-shadow: var(--shadow), inset 0 1px rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(24px);
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--panel);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(22px);
     }
 
     .input-section {
-      padding: 16px 22px 12px;
+      padding: 14px 18px 14px;
     }
 
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 12px;
+      gap: 12px;
+      margin-bottom: 10px;
     }
 
     .section-head label {
       margin: 0;
-      color: #e9fbff;
-      font-size: 14px;
+      color: #edfaff;
+      font-size: 15px;
+      font-weight: 800;
     }
 
     .local-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      color: #8eefff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 216, 132, 0.08);
+      border: 1px solid rgba(16, 216, 132, 0.22);
+      color: #84f5c4;
       font-size: 12px;
       font-weight: 700;
     }
 
     .local-pill::before {
       content: '';
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: #00d8ff;
-      box-shadow: 0 0 14px #00d8ff;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
     }
 
     .field-row {
+      display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 8px;
       padding: 6px;
       border: 1px solid var(--line);
       border-radius: 16px;
-      background: #020d1d;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #020c1b;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .field-row:focus-within {
       border-color: rgba(0, 216, 255, 0.72);
-      box-shadow: 0 0 0 4px rgba(0, 216, 255, 0.12), 0 0 24px rgba(0, 216, 255, 0.18);
+      box-shadow: 0 0 0 4px rgba(0, 216, 255, 0.12), 0 0 24px rgba(0, 216, 255, 0.16);
     }
 
     input {
+      width: 100%;
       min-width: 0;
       min-height: 46px;
-      padding: 0 12px;
       border: 0;
+      outline: none;
+      padding: 0 12px;
+      color: var(--ink);
       background: transparent;
+      font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
       font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      direction: ltr;
+      text-align: right;
     }
 
-    input:focus {
-      border: 0;
-      box-shadow: none;
+    input:placeholder-shown {
+      direction: rtl;
+      text-align: right;
+    }
+
+    input::placeholder {
+      font-family: "Cairo", sans-serif;
+      color: #5f8ba5;
+      letter-spacing: 0;
+      font-weight: 600;
     }
 
     button {
+      font-family: inherit;
       min-height: 46px;
-      border-radius: 11px;
+      border: 0;
+      border-radius: 12px;
+      padding: 0 18px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
       background: linear-gradient(135deg, #00d8ff, #0078ff);
-      box-shadow: 0 8px 26px rgba(0, 216, 255, 0.28);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(0, 180, 255, 0.28);
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
     }
 
-    button:hover {
-      background: linear-gradient(135deg, #5eeeff, #009cff);
-      box-shadow: 0 10px 32px rgba(0, 216, 255, 0.42);
+    button:hover:not(:disabled) {
+      background: linear-gradient(135deg, #4ce8ff, #0092ff);
+      box-shadow: 0 10px 30px rgba(0, 200, 255, 0.40);
+      transform: translateY(-1px);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    button svg {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
     }
 
     .actions {
-      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
       gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
     }
 
     button.secondary {
-      min-height: 36px;
-      padding: 0 11px;
-      border: 0;
-      background: transparent;
-      color: #8fbfda;
-      font-size: 12px;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid rgba(147, 190, 215, 0.16);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      color: #a9d0e6;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: none;
     }
 
-    button.secondary:hover {
-      background: rgba(255, 255, 255, 0.05);
+    button.secondary:hover:not(:disabled) {
+      background: rgba(0, 216, 255, 0.10);
+      border-color: rgba(0, 216, 255, 0.30);
       color: #fff;
       box-shadow: none;
     }
 
+    /* Verification Code Card */
     .code-card {
       position: relative;
       margin: 0;
-      padding: 24px 22px 24px;
+      padding: 20px 20px 22px;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 22px;
       background:
-        radial-gradient(circle at 50% 0%, rgba(0, 216, 255, 0.18), transparent 55%),
-        #03101f;
-      box-shadow: inset 0 1px rgba(255, 255, 255, 0.04);
+        radial-gradient(circle at 50% 0%, rgba(0, 216, 255, 0.14), transparent 58%),
+        var(--panel-inner);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      text-align: center;
+      cursor: default;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .code-card::before {
-      content: 'كود التحقق';
-      display: block;
-      margin-bottom: 18px;
-      color: #79b8d6;
-      font-size: 10px;
+    .code-card.has-code {
+      cursor: pointer;
+    }
+
+    .code-card.has-code:hover {
+      border-color: rgba(0, 216, 255, 0.48);
+      transform: translateY(-1px);
+    }
+
+    .code-card.just-copied {
+      border-color: rgba(16, 216, 132, 0.65);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 28px rgba(16, 216, 132, 0.18);
+    }
+
+    .code-card-label {
+      margin-bottom: 14px;
+      color: #8cc4de;
+      font-size: 13px;
       font-weight: 800;
-      letter-spacing: 0.2em;
-    }
-
-    .code-card:has(.code:not(.empty)):hover {
-      border-color: rgba(0, 216, 255, 0.55);
-      transform: translateY(-2px);
+      letter-spacing: 0;
     }
 
     .code-display {
-      --progress: 100%;
+      --progress: 0%;
       --timer-color: #00d8ff;
       position: relative;
-      width: min(100%, 390px);
+      width: min(100%, 400px);
       margin: 0 auto;
       padding: 18px 18px 15px;
       border: 1px solid rgba(0, 216, 255, 0.22);
-      border-radius: 16px;
+      border-radius: 18px;
       background:
-        radial-gradient(circle at 18% 0%, rgba(0, 216, 255, 0.16), transparent 42%),
-        rgba(1, 10, 24, 0.92);
-      box-shadow: 0 0 28px rgba(0, 216, 255, 0.18), inset 0 0 22px rgba(0, 216, 255, 0.10);
+        radial-gradient(circle at 50% 0%, rgba(0, 216, 255, 0.12), transparent 52%),
+        rgba(1, 10, 24, 0.94);
+      box-shadow: 0 0 26px rgba(0, 216, 255, 0.12), inset 0 0 18px rgba(0, 216, 255, 0.06);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .code-display.is-idle {
+      border-color: rgba(147, 190, 215, 0.14);
+      box-shadow: none;
     }
 
     .code-display.is-ending {
       animation: timer-pulse 0.9s ease-in-out infinite;
-      border-color: rgba(255, 59, 107, 0.40);
+      border-color: rgba(255, 77, 109, 0.45);
     }
 
     @keyframes timer-pulse {
       0%, 100% {
-        box-shadow: 0 0 22px rgba(255, 59, 107, 0.22), inset 0 0 18px rgba(255, 59, 107, 0.10);
+        box-shadow: 0 0 20px rgba(255, 77, 109, 0.20), inset 0 0 16px rgba(255, 77, 109, 0.08);
       }
       50% {
-        box-shadow: 0 0 38px rgba(255, 59, 107, 0.46), inset 0 0 24px rgba(255, 59, 107, 0.18);
+        box-shadow: 0 0 34px rgba(255, 77, 109, 0.42), inset 0 0 22px rgba(255, 77, 109, 0.16);
       }
     }
 
@@ -718,52 +411,68 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      min-height: 62px;
+      gap: 14px;
+      min-height: 58px;
+      direction: ltr;
     }
 
     .code {
       position: relative;
       z-index: 1;
-      min-height: 0;
-      color: #fff;
-      font-family: "SFMono-Regular", Consolas, monospace;
-      font-size: clamp(34px, 9vw, 52px);
-      letter-spacing: 0.16em;
-      text-shadow: 0 0 34px rgba(0, 216, 255, 0.52);
-      text-align: center;
+      color: #ffffff;
+      font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+      font-size: clamp(34px, 8.5vw, 48px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 28px rgba(0, 216, 255, 0.46);
+      direction: ltr;
+      unicode-bidi: isolate;
     }
 
     .code.empty {
-      padding: 0 20px;
-      color: #7faec8;
-      font-family: inherit;
-      font-size: 15px;
+      padding: 0 10px;
+      color: #82afc7;
+      font-family: "Cairo", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
       letter-spacing: 0;
       text-shadow: none;
+      direction: rtl;
     }
 
     .timer-label {
       z-index: 1;
-      min-width: 46px;
-      padding: 4px 9px;
-      border: 1px solid rgba(0, 216, 255, 0.24);
+      min-width: 48px;
+      padding: 5px 10px;
+      border: 1px solid rgba(0, 216, 255, 0.28);
       border-radius: 999px;
-      background: rgba(0, 10, 24, 0.82);
+      background: rgba(0, 14, 32, 0.90);
       color: #aaf4ff;
-      font-family: "SFMono-Regular", Consolas, monospace;
+      font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
       font-size: 12px;
       font-weight: 800;
       text-align: center;
-      box-shadow: 0 0 16px rgba(0, 216, 255, 0.20);
+      box-shadow: 0 0 14px rgba(0, 216, 255, 0.18);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .code-display.is-idle .timer-label {
+      display: none;
     }
 
     .timer-track {
       height: 5px;
-      margin-top: 13px;
+      margin-top: 14px;
       border-radius: 999px;
       overflow: hidden;
       background: rgba(0, 216, 255, 0.10);
+      transition: opacity 0.25s ease;
+    }
+
+    .code-display.is-idle .timer-track {
+      opacity: 0.25;
     }
 
     .timer-bar {
@@ -771,341 +480,441 @@
       height: 100%;
       border-radius: inherit;
       background: var(--timer-color);
-      box-shadow: 0 0 15px var(--timer-color);
+      box-shadow: 0 0 14px var(--timer-color);
       transition: width 0.25s linear, background 0.2s ease, box-shadow 0.2s ease;
     }
 
     .copy-code-button {
-      min-height: 40px;
-      margin-top: 18px;
-      padding: 0 16px;
-      border: 1px solid rgba(0, 216, 255, 0.22);
+      min-height: 44px;
+      margin-top: 16px;
+      padding: 0 22px;
+      border: 1px solid rgba(0, 216, 255, 0.30);
       border-radius: 13px;
-      background: rgba(0, 216, 255, 0.11);
-      color: #8eefff;
-      box-shadow: 0 0 20px rgba(0, 216, 255, 0.14);
-      font-size: 13px;
+      background: rgba(0, 216, 255, 0.12);
+      color: #9bf1ff;
+      box-shadow: 0 0 20px rgba(0, 216, 255, 0.12);
+      font-size: 14px;
+      font-weight: 800;
     }
 
     .copy-code-button:hover:not(:disabled) {
-      background: rgba(0, 216, 255, 0.18);
-      box-shadow: 0 0 24px rgba(0, 216, 255, 0.22);
+      background: rgba(0, 216, 255, 0.22);
+      border-color: rgba(0, 216, 255, 0.52);
+      box-shadow: 0 0 24px rgba(0, 216, 255, 0.24);
+      color: #fff;
+    }
+
+    .copy-code-button.is-copied {
+      background: rgba(16, 216, 132, 0.18);
+      border-color: rgba(16, 216, 132, 0.65);
+      color: #8dffc7;
+      box-shadow: 0 0 24px rgba(16, 216, 132, 0.28);
     }
 
     .copy-code-button:disabled {
       cursor: not-allowed;
-      opacity: 0.46;
+      opacity: 0.42;
       transform: none;
+      box-shadow: none;
     }
 
     .status {
-      margin-top: 14px;
-      color: #80b6d1;
-      font-size: 12px;
+      min-height: 22px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
     }
 
+    .status.error {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .status.success {
+      color: #84f5c4;
+      font-weight: 700;
+    }
+
+    /* Subscriptions Section — Balanced 3x3 Grid */
     .subscriptions {
-      margin: 12px;
-      padding: 20px;
+      margin: 12px 6px 8px;
+      padding: 18px;
       border: 1px solid rgba(0, 216, 255, 0.14);
       border-radius: 20px;
       background:
-        radial-gradient(circle at 10% 0%, rgba(0, 216, 255, 0.14), transparent 42%),
-        rgba(2, 13, 29, 0.74);
-      box-shadow: inset 0 1px rgba(255, 255, 255, 0.04);
+        radial-gradient(circle at 90% 0%, rgba(0, 216, 255, 0.10), transparent 45%),
+        rgba(2, 13, 29, 0.72);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .subscriptions-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
     .subscriptions h2 {
-      margin: 0 0 5px;
-      color: #e9fbff;
-      font-size: 15px;
-      letter-spacing: 0;
+      margin: 0;
+      color: #effaff;
+      font-size: 16px;
+      font-weight: 800;
     }
 
     .subscriptions p {
-      margin: 0 0 14px;
-      color: #80b6d1;
-      font-size: 12px;
-      line-height: 1.5;
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
     }
 
     .subscription-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
     }
 
     .subscription-card {
-      min-height: 56px;
+      position: relative;
       display: flex;
-      align-items: center;
-      justify-content: flex-start;
+      flex-direction: column;
+      justify-content: space-between;
       gap: 10px;
-      padding: 11px 12px;
-      border: 1px solid rgba(0, 216, 255, 0.16);
-      border-radius: 13px;
-      background:
-        linear-gradient(135deg, rgba(0, 216, 255, 0.10), rgba(0, 92, 255, 0.05)),
-        rgba(0, 216, 255, 0.04);
-      color: #d9f7ff;
-      font-size: 13px;
-      font-weight: 800;
-      text-align: left;
+      padding: 13px 12px 11px;
+      border: 1px solid rgba(0, 216, 255, 0.14);
+      border-radius: 15px;
+      background: rgba(6, 22, 42, 0.74);
+      color: #e6f8ff;
       text-decoration: none;
-      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
     }
 
-    .subscription-card::before {
-      content: attr(data-short);
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
+    .subscription-card.is-popular {
+      border-color: rgba(16, 216, 132, 0.38);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(16, 216, 132, 0.14), transparent 60%),
+        rgba(6, 24, 44, 0.86);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -9px;
+      left: 10px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #00d47e, #00a86b);
+      color: #021a10;
+      font-size: 10px;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(0, 212, 126, 0.35);
+    }
+
+    .sub-top {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .sub-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       display: grid;
       place-items: center;
       flex: 0 0 auto;
-      background: rgba(0, 216, 255, 0.12);
-      color: #8eefff;
-      border: 1px solid rgba(0, 216, 255, 0.20);
-      box-shadow: 0 0 16px rgba(0, 216, 255, 0.12);
-      font-size: 11px;
-      font-weight: 900;
+      color: var(--badge-fg, #8eefff);
+      background: var(--badge-bg, rgba(0, 216, 255, 0.14));
+      border: 1px solid var(--badge-border, rgba(0, 216, 255, 0.28));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
-    .subscription-card::after {
-      content: 'اطلب';
-      margin-left: auto;
-      padding: 4px 7px;
-      border-radius: 999px;
-      background: rgba(31, 255, 154, 0.10);
-      color: #8dffc7;
-      font-size: 10px;
-      font-weight: 900;
-      text-transform: uppercase;
+    .sub-badge svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .sub-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      direction: ltr;
+      text-align: right;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sub-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #84f5c4;
+    }
+
+    .sub-cta span:last-child {
+      font-size: 11px;
+      opacity: 0.85;
+      transition: transform 0.15s ease;
     }
 
     .subscription-card:hover,
     .subscription-card:focus-visible {
-      border-color: rgba(31, 255, 154, 0.38);
-      background: rgba(31, 255, 154, 0.10);
-      box-shadow: 0 0 18px rgba(31, 255, 154, 0.14);
-      color: #edfff7;
-      transform: translateY(-1px);
+      border-color: rgba(16, 216, 132, 0.50);
+      background: rgba(16, 216, 132, 0.09);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28), 0 0 18px rgba(16, 216, 132, 0.14);
+      transform: translateY(-2px);
+      outline: none;
     }
 
-    .subscription-card:hover::before,
-    .subscription-card:focus-visible::before {
-      border-color: rgba(31, 255, 154, 0.34);
-      background: rgba(31, 255, 154, 0.11);
-      color: #b8ffdb;
+    .subscription-card:hover .sub-cta span:last-child {
+      transform: translateX(-3px);
     }
 
+    /* Brand color accents for each subscription */
+    .brand-gpt-plus { --badge-fg: #7bf5c7; --badge-bg: rgba(16, 185, 129, 0.16); --badge-border: rgba(16, 185, 129, 0.36); }
+    .brand-gpt-pro  { --badge-fg: #a5f3fc; --badge-bg: rgba(6, 182, 212, 0.16);  --badge-border: rgba(6, 182, 212, 0.36); }
+    .brand-claude   { --badge-fg: #fdba74; --badge-bg: rgba(249, 115, 22, 0.16); --badge-border: rgba(249, 115, 22, 0.36); }
+    .brand-gemini   { --badge-fg: #93c5fd; --badge-bg: rgba(59, 130, 246, 0.18); --badge-border: rgba(96, 165, 250, 0.40); }
+    .brand-capcut   { --badge-fg: #e2e8f0; --badge-bg: rgba(148, 163, 184, 0.18); --badge-border: rgba(203, 213, 225, 0.34); }
+    .brand-grok     { --badge-fg: #e9d5ff; --badge-bg: rgba(168, 85, 247, 0.18); --badge-border: rgba(192, 132, 252, 0.36); }
+    .brand-canva    { --badge-fg: #67e8f9; --badge-bg: rgba(34, 211, 238, 0.16); --badge-border: rgba(34, 211, 238, 0.36); }
+    .brand-perplex  { --badge-fg: #5eead4; --badge-bg: rgba(20, 184, 166, 0.16); --badge-border: rgba(45, 212, 191, 0.36); }
+    .brand-linkedin { --badge-fg: #7dd3fc; --badge-bg: rgba(2, 132, 199, 0.22);  --badge-border: rgba(56, 189, 248, 0.40); }
+
+    /* Social Links */
     .social-links {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
-      margin: 10px 12px 12px;
+      margin: 10px 6px 6px;
+    }
+
+    .social-links a {
+      min-height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .social-links a:hover {
+      transform: translateY(-1px);
     }
 
     .whatsapp-link {
-      width: auto;
-      min-height: 48px;
-      margin: 0;
-      border: 0;
-      border-radius: 15px;
-      background: rgba(31, 255, 154, 0.11);
-      color: #7dffbd;
-      border: 1px solid rgba(31, 255, 154, 0.20);
-      box-shadow: 0 0 20px rgba(31, 255, 154, 0.14);
-      font-size: 14px;
+      background: rgba(16, 216, 132, 0.11);
+      color: #84f5c4;
+      border: 1px solid rgba(16, 216, 132, 0.24);
     }
 
     .whatsapp-link:hover {
-      background: rgba(31, 255, 154, 0.18);
-      box-shadow: 0 0 24px rgba(31, 255, 154, 0.20);
+      background: rgba(16, 216, 132, 0.20);
+      box-shadow: 0 0 22px rgba(16, 216, 132, 0.20);
     }
 
     .facebook-link {
-      width: auto;
-      min-height: 48px;
-      margin: 0;
-      border: 1px solid rgba(0, 216, 255, 0.20);
-      border-radius: 15px;
-      background: rgba(0, 216, 255, 0.11);
-      color: #8eefff;
-      box-shadow: 0 0 20px rgba(0, 216, 255, 0.14);
-      font-size: 14px;
+      background: rgba(0, 162, 255, 0.11);
+      color: #8ee7ff;
+      border: 1px solid rgba(0, 180, 255, 0.24);
     }
 
     .facebook-link:hover {
-      background: rgba(0, 216, 255, 0.18);
-      box-shadow: 0 0 24px rgba(0, 216, 255, 0.20);
+      background: rgba(0, 162, 255, 0.20);
+      box-shadow: 0 0 22px rgba(0, 180, 255, 0.22);
     }
 
     .telegram-link {
-      width: auto;
-      min-height: 48px;
-      margin: 0;
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      border-radius: 15px;
       background: rgba(56, 189, 248, 0.11);
-      color: #9be7ff;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.14);
-      font-size: 14px;
+      color: #a5e6ff;
+      border: 1px solid rgba(56, 189, 248, 0.24);
     }
 
     .telegram-link:hover {
-      background: rgba(56, 189, 248, 0.18);
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.22);
+      background: rgba(56, 189, 248, 0.20);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.22);
     }
 
+    .whatsapp-icon,
+    .facebook-icon,
+    .telegram-icon {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+    }
+
+    /* Footer with improved WCAG contrast */
+    .footnote {
+      margin: 20px 0 0;
+      color: #89b2ca;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .compat {
+      margin: 6px 0 0;
+      color: var(--subtle);
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    /* Floating Quick Contact */
     .floating-contact {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 5;
-      display: grid;
+      left: 20px;
+      bottom: 20px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
       gap: 10px;
-      justify-items: end;
+      align-items: flex-start;
     }
 
     .floating-contact a {
-      min-height: 50px;
-      padding: 0 16px;
+      min-height: 46px;
+      padding: 0 15px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 8px;
       text-decoration: none;
-      font-size: 14px;
-      font-weight: 900;
+      font-size: 13.5px;
+      font-weight: 800;
       transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .floating-contact svg {
+      width: 19px;
+      height: 19px;
+      flex: 0 0 auto;
     }
 
     .floating-whatsapp {
       color: #edfff7;
-      background: #00c46f;
-      border: 1px solid rgba(31, 255, 154, 0.72);
-      box-shadow: 0 0 24px rgba(31, 255, 154, 0.42);
+      background: #00b868;
+      border: 1px solid rgba(52, 255, 166, 0.55);
+      box-shadow: 0 8px 24px rgba(0, 184, 104, 0.36);
     }
 
-    .floating-whatsapp:hover,
-    .floating-whatsapp:focus-visible {
-      background: #00e682;
-      box-shadow: 0 0 34px rgba(31, 255, 154, 0.60);
+    .floating-whatsapp:hover {
+      background: #00d478;
+      box-shadow: 0 10px 28px rgba(0, 212, 120, 0.48);
       transform: translateY(-2px);
     }
 
     .floating-facebook {
-      color: #eaf8ff;
-      background: rgba(0, 136, 255, 0.90);
-      border: 1px solid rgba(0, 216, 255, 0.60);
-      box-shadow: 0 0 24px rgba(0, 136, 255, 0.42);
+      color: #eef9ff;
+      background: #007ee6;
+      border: 1px solid rgba(90, 210, 255, 0.50);
+      box-shadow: 0 8px 24px rgba(0, 126, 230, 0.34);
     }
 
-    .floating-facebook:hover,
-    .floating-facebook:focus-visible {
-      background: rgba(0, 166, 255, 0.96);
-      box-shadow: 0 0 34px rgba(0, 216, 255, 0.56);
+    .floating-facebook:hover {
+      background: #0095ff;
+      box-shadow: 0 10px 28px rgba(0, 165, 255, 0.46);
       transform: translateY(-2px);
     }
 
-    .footnote {
-      margin-top: 22px;
-      color: #638ba3;
-      font-size: 12px;
-    }
-
-    .compat {
-      margin-top: 7px;
-      color: #486a7f;
-      font-size: 11px;
-    }
-
-    @media (max-width: 520px) {
+    /* Tablet / Mobile Responsiveness */
+    @media (max-width: 600px) {
       body {
-        padding: 24px 14px;
-        align-items: center;
-        background:
-          radial-gradient(circle at 50% -8%, rgba(0, 95, 190, 0.12), transparent 34%),
-          linear-gradient(150deg, #00030a 0%, #010818 54%, #000b1f 100%);
+        padding: 22px 14px 92px;
+        align-items: flex-start;
       }
 
-      body::before {
-        opacity: 0.10;
+      .logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 17px;
       }
 
-      body::after {
-        opacity: 0.18;
-        height: 30vh;
+      .logo svg {
+        width: 28px;
+        height: 28px;
       }
 
       .panel {
         padding: 8px;
-        border-radius: 24px;
+        border-radius: 22px;
       }
 
       .input-section {
-        padding: 14px 14px 12px;
+        padding: 12px 10px;
       }
 
       .field-row {
         grid-template-columns: minmax(0, 1fr);
       }
 
-      .social-links {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .subscription-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .subscription-card {
-        min-height: 52px;
-      }
-
-      .floating-contact {
-        right: 14px;
-        bottom: 14px;
-        gap: 8px;
-      }
-
-      .floating-contact a {
-        min-height: 46px;
-        padding: 0 13px;
-        font-size: 13px;
-      }
-
       .field-row button {
         width: 100%;
       }
 
-      .actions button {
-        width: auto;
-      }
-
       .code-card {
-        padding-inline: 12px;
+        padding: 18px 12px 18px;
       }
 
       .code-display {
         width: 100%;
-        padding: 15px 12px 13px;
-      }
-
-      .code-row {
-        gap: 8px;
+        padding: 16px 12px 14px;
       }
 
       .code {
-        font-size: clamp(30px, 13vw, 42px);
-        letter-spacing: 0.1em;
+        font-size: clamp(30px, 11vw, 42px);
       }
 
-      .timer-label {
-        min-width: 42px;
-        padding-inline: 7px;
+      .subscriptions {
+        margin: 10px 2px 6px;
+        padding: 14px 12px;
+      }
+
+      .subscription-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .subscription-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+
+      .social-links {
+        grid-template-columns: 1fr;
+        margin: 8px 2px 4px;
+      }
+
+      /* Compact non-overlapping floating icon buttons on mobile */
+      .floating-contact {
+        left: 14px;
+        bottom: 14px;
+        flex-direction: row;
+        gap: 10px;
+      }
+
+      .floating-contact a {
+        width: 48px;
+        height: 48px;
+        min-height: 48px;
+        padding: 0;
+        border-radius: 50%;
+      }
+
+      .floating-contact .floating-label {
+        display: none;
       }
     }
   </style>
@@ -1114,34 +923,43 @@
   <main>
     <section class="brand" aria-label="Elsherif Store two-factor authentication">
       <div class="logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.6 2.9 8.5 7 10 4.1-1.5 7-5.4 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.8"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 3 5 6v5c0 4.6 2.9 8.5 7 10 4.1-1.5 7-5.4 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.9"/>
+          <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </div>
-      <div class="eyebrow">آمن / سريع / خاص</div>
+      <div class="eyebrow">آمن • سريع • على جهازك فقط</div>
       <h1>Elsherif Store <span>2FA</span></h1>
-      <p class="product-name">مولّد أكواد آمن</p>
-      <p class="tagline" lang="ar" dir="rtl">خليك مطمّن مع Elsherif Store</p>
-      <p class="subtitle" lang="ar" dir="rtl">اكتب المفتاح وخد كود التحقق فورًا</p>
+      <p class="subtitle">اكتب المفتاح السري وخد كود التحقق فورًا — بدون أي سيرفر</p>
     </section>
 
     <section class="panel">
       <div class="input-section">
         <div class="section-head">
           <label for="secret">المفتاح السري</label>
-          <span class="local-pill">على جهازك فقط</span>
+          <span class="local-pill">تشفير محلي 100%</span>
         </div>
+
         <div class="field-row">
           <input id="secret" type="password" autocomplete="off" spellcheck="false" placeholder="الصق مفتاح Base32 هنا">
-          <button id="paste" type="button">لصق</button>
+          <button id="paste" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="8" y="4" width="8" height="4" rx="1.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            لصق
+          </button>
         </div>
 
         <div class="actions">
-          <button id="toggle" class="secondary" type="button">إظهار</button>
+          <button id="toggle" class="secondary" type="button">إظهار المفتاح</button>
           <button id="clear" class="secondary" type="button">مسح</button>
         </div>
       </div>
 
-      <div class="code-card" aria-live="polite">
-        <div id="timer-display" class="code-display">
+      <div id="code-card" class="code-card" aria-live="polite">
+        <div class="code-card-label">كود التحقق</div>
+        <div id="timer-display" class="code-display is-idle">
           <div class="code-row">
             <div id="code" class="code empty">اكتب المفتاح لعرض الكود</div>
             <span id="timer-label" class="timer-label">30s</span>
@@ -1150,27 +968,138 @@
             <div id="timer" class="timer-bar"></div>
           </div>
         </div>
-        <button id="copy-code" class="copy-code-button" type="button" disabled>نسخ الكود</button>
+
+        <button id="copy-code" class="copy-code-button" type="button" disabled>
+          <svg id="copy-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <span id="copy-label">نسخ الكود</span>
+        </button>
+
         <div id="status" class="status">الكود بيتولد على جهازك فقط. المفتاح لا يتم إرساله لأي سيرفر.</div>
       </div>
 
       <section class="subscriptions" aria-labelledby="subscriptions-title">
-        <h2 id="subscriptions-title">الاشتراكات المتاحة</h2>
-        <p lang="ar" dir="rtl">اختار الخدمة واطلبها مباشرة من واتساب</p>
+        <div class="subscriptions-head">
+          <h2 id="subscriptions-title">الاشتراكات المتاحة</h2>
+          <p>اختار الخدمة واطلبها مباشرة من واتساب</p>
+        </div>
+
         <div class="subscription-grid">
-          <a class="subscription-card" data-short="GPT+" href="https://wa.me/201131437252?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20ChatGPT%20Plus%20%D9%85%D9%86%20Elsherif%20Store" target="_blank" rel="noopener noreferrer">ChatGPT Plus</a>
-          <a class="subscription-card" data-short="PRO" href="https://wa.me/201131437252?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20ChatGPT%20Pro%20%D9%85%D9%86%20Elsherif%20Store" target="_blank" rel="noopener noreferrer">ChatGPT Pro</a>
-          <a class="subscription-card" data-short="CL" href="https://wa.me/201131437252?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20Claude%20Pro%20%D9%85%D9%86%20Elsherif%20Store" target="_blank" rel="noopener noreferrer">Claude Pro</a>
-          <a class="subscription-card" data-short="GM" href="https://wa.me/201131437252?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20Gemini%20Pro%20%D9%85%D9%86%20Elsherif%20Store" target="_blank" rel="noopener noreferrer">Gemini Pro</a>
-          <a class="subscription-card" data-short="CC" href="https://wa.me/201131437252?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20CapCut%20Pro%20%D9%85%D9%86%20Elsherif%20Store" target="_blank" rel="noopener noreferrer">CapCut Pro</a>
-          <a class="subscription-card" data-short="SG" href="https://wa.me/201131437252?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20SuperGrok%20%D9%85%D9%86%20Elsherif%20Store" target="_blank" rel="noopener noreferrer">SuperGrok</a>
-          <a class="subscription-card" data-short="CV" href="https://wa.me/201131437252?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20Canva%20Pro%20%D9%85%D9%86%20Elsherif%20Store" target="_blank" rel="noopener noreferrer">Canva Pro</a>
-          <a class="subscription-card" data-short="PX" href="https://wa.me/201131437252?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20Perplexity%20Pro%20%D9%85%D9%86%20Elsherif%20Store" target="_blank" rel="noopener noreferrer">Perplexity Pro</a>
-          <a class="subscription-card" data-short="IN" href="https://wa.me/201131437252?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20LinkedIn%20%D9%85%D9%86%20Elsherif%20Store" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="subscription-card is-popular brand-gpt-plus" href="https://wa.me/201131437252?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20ChatGPT%20Plus%20%D9%85%D9%86%20Elsherif%20Store" target="_blank" rel="noopener noreferrer">
+            <span class="popular-tag">الأكثر طلبًا</span>
+            <div class="sub-top">
+              <span class="sub-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M22.28 9.82a5.98 5.98 0 0 0-.52-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9 5.98 5.98 0 0 0 4.5 2.01 6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.73-7.07ZM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5ZM3.6 18.3a4.47 4.47 0 0 1-.54-3.01l.14.09 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06l-4.84 2.79a4.5 4.5 0 0 1-6.13-1.65ZM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.9Zm16.6 3.86-5.84-3.37 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.5 4.5 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.4-.68Zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66ZM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.4.68v6.72Zm1.1-2.37 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5v-3Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="sub-name">ChatGPT Plus</span>
+            </div>
+            <div class="sub-cta"><span>اطلب الآن</span><span>←</span></div>
+          </a>
+
+          <a class="subscription-card brand-gpt-pro" href="https://wa.me/201131437252?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20ChatGPT%20Pro%20%D9%85%D9%86%20Elsherif%20Store" target="_blank" rel="noopener noreferrer">
+            <div class="sub-top">
+              <span class="sub-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M22.28 9.82a5.98 5.98 0 0 0-.52-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9 5.98 5.98 0 0 0 4.5 2.01 6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.73-7.07ZM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5ZM3.6 18.3a4.47 4.47 0 0 1-.54-3.01l.14.09 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06l-4.84 2.79a4.5 4.5 0 0 1-6.13-1.65ZM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.9Zm16.6 3.86-5.84-3.37 2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.5 4.5 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.4-.68Zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66ZM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.4.68v6.72Zm1.1-2.37 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5v-3Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="sub-name">ChatGPT Pro</span>
+            </div>
+            <div class="sub-cta"><span>اطلب الآن</span><span>←</span></div>
+          </a>
+
+          <a class="subscription-card brand-claude" href="https://wa.me/201131437252?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20Claude%20Pro%20%D9%85%D9%86%20Elsherif%20Store" target="_blank" rel="noopener noreferrer">
+            <div class="sub-top">
+              <span class="sub-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2.2v6.6M12 15.2v6.6M2.2 12h6.6M15.2 12h6.6M5.07 5.07l4.67 4.67M14.26 14.26l4.67 4.67M18.93 5.07l-4.67 4.67M9.74 14.26l-4.67 4.67M8.25 2.95l2.53 6.1M13.22 14.95l2.53 6.1M2.95 15.75l6.1-2.53M14.95 10.78l6.1-2.53" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="sub-name">Claude Pro</span>
+            </div>
+            <div class="sub-cta"><span>اطلب الآن</span><span>←</span></div>
+          </a>
+
+          <a class="subscription-card brand-gemini" href="https://wa.me/201131437252?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20Gemini%20Pro%20%D9%85%D9%86%20Elsherif%20Store" target="_blank" rel="noopener noreferrer">
+            <div class="sub-top">
+              <span class="sub-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2c.7 5.2 4.8 9.3 10 10-5.2.7-9.3 4.8-10 10-.7-5.2-4.8-9.3-10-10 5.2-.7 9.3-4.8 10-10Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="sub-name">Gemini Pro</span>
+            </div>
+            <div class="sub-cta"><span>اطلب الآن</span><span>←</span></div>
+          </a>
+
+          <a class="subscription-card brand-capcut" href="https://wa.me/201131437252?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20CapCut%20Pro%20%D9%85%D9%86%20Elsherif%20Store" target="_blank" rel="noopener noreferrer">
+            <div class="sub-top">
+              <span class="sub-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4 7.5 16.5 14a1.5 1.5 0 0 1 0 2.6L7.2 20a1.5 1.5 0 0 1-2.2-1.3V15M4 16.5 16.5 10a1.5 1.5 0 0 0 0-2.6L7.2 4A1.5 1.5 0 0 0 5 5.3V9" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="sub-name">CapCut Pro</span>
+            </div>
+            <div class="sub-cta"><span>اطلب الآن</span><span>←</span></div>
+          </a>
+
+          <a class="subscription-card brand-grok" href="https://wa.me/201131437252?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20SuperGrok%20%D9%85%D9%86%20Elsherif%20Store" target="_blank" rel="noopener noreferrer">
+            <div class="sub-top">
+              <span class="sub-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M18.6 5.4A8.5 8.5 0 1 0 20 12.2M5 19 20 4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="sub-name">SuperGrok</span>
+            </div>
+            <div class="sub-cta"><span>اطلب الآن</span><span>←</span></div>
+          </a>
+
+          <a class="subscription-card brand-canva" href="https://wa.me/201131437252?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20Canva%20Pro%20%D9%85%D9%86%20Elsherif%20Store" target="_blank" rel="noopener noreferrer">
+            <div class="sub-top">
+              <span class="sub-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" opacity="0.45"/>
+                  <path d="M15.4 9.1c-.6-1.4-1.7-2.2-3.2-2.2-2.8 0-5 2.7-5 5.8 0 2.5 1.5 4.4 3.9 4.4 1.8 0 3.3-1 4.2-2.6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="sub-name">Canva Pro</span>
+            </div>
+            <div class="sub-cta"><span>اطلب الآن</span><span>←</span></div>
+          </a>
+
+          <a class="subscription-card brand-perplex" href="https://wa.me/201131437252?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20Perplexity%20Pro%20%D9%85%D9%86%20Elsherif%20Store" target="_blank" rel="noopener noreferrer">
+            <div class="sub-top">
+              <span class="sub-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3v18M5.5 6.5 12 11l6.5-4.5v11L12 13l-6.5 4.5v-11ZM4 12h16" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="sub-name">Perplexity Pro</span>
+            </div>
+            <div class="sub-cta"><span>اطلب الآن</span><span>←</span></div>
+          </a>
+
+          <a class="subscription-card brand-linkedin" href="https://wa.me/201131437252?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20LinkedIn%20%D9%85%D9%86%20Elsherif%20Store" target="_blank" rel="noopener noreferrer">
+            <div class="sub-top">
+              <span class="sub-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M6.94 8.5V19H3.56V8.5h3.38ZM5.25 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM20.44 13v6h-3.38v-5.58c0-1.4-.5-2.36-1.75-2.36-.96 0-1.53.64-1.78 1.26-.09.22-.12.53-.12.84V19h-3.38s.04-9.55 0-10.5h3.38v1.49c.45-.69 1.25-1.68 3.05-1.68 2.22 0 3.98 1.45 3.98 4.69Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="sub-name">LinkedIn</span>
+            </div>
+            <div class="sub-cta"><span>اطلب الآن</span><span>←</span></div>
+          </a>
         </div>
       </section>
 
-      <div class="social-links" aria-label="Elsherif Store social links">
+      <div class="social-links" aria-label="روابط التواصل مع Elsherif Store">
         <a class="whatsapp-link" href="https://wa.me/201131437252" target="_blank" rel="noopener noreferrer">
           <svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="currentColor" d="M12.03 2C6.52 2 2.04 6.35 2.04 11.7c0 1.7.46 3.36 1.34 4.82L2 22l5.68-1.42a10.26 10.26 0 0 0 4.35.98c5.51 0 9.99-4.35 9.99-9.7S17.54 2 12.03 2Zm0 17.9c-1.44 0-2.84-.37-4.06-1.08l-.29-.17-3.37.84.82-3.2-.19-.31a8.02 8.02 0 0 1-1.25-4.28c0-4.43 3.74-8.04 8.34-8.04 4.6 0 8.34 3.61 8.34 8.04 0 4.6-3.66 8.2-8.34 8.2Zm4.57-6.02c-.25-.12-1.48-.71-1.71-.79-.23-.08-.4-.12-.57.12-.17.24-.65.79-.8.95-.15.16-.29.18-.54.06-.25-.12-1.06-.38-2.02-1.2-.75-.65-1.25-1.45-1.4-1.69-.15-.24-.02-.37.11-.49.12-.11.25-.29.37-.43.13-.14.17-.24.25-.4.08-.16.04-.3-.02-.43-.06-.12-.57-1.33-.78-1.82-.2-.47-.41-.4-.57-.41h-.49c-.17 0-.44.06-.67.3-.23.24-.88.83-.88 2.03 0 1.2.9 2.36 1.03 2.52.13.16 1.77 2.61 4.29 3.66.6.25 1.07.4 1.43.51.6.19 1.15.16 1.58.1.48-.07 1.48-.58 1.69-1.15.21-.57.21-1.06.15-1.15-.06-.1-.23-.16-.48-.28Z"/>
@@ -1192,35 +1121,56 @@
       </div>
     </section>
 
-    <p class="footnote">Elsherif Store - 2FA</p>
-    <p class="compat" lang="ar" dir="rtl">متوافق مع Google Authenticator و Microsoft Authenticator و Authy ومعظم خدمات TOTP</p>
+    <p class="footnote">Elsherif Store — 2FA</p>
+    <p class="compat">متوافق مع Google Authenticator و Microsoft Authenticator و Authy ومعظم خدمات TOTP</p>
   </main>
-  <div class="floating-contact" aria-label="Quick contact links">
-    <a class="floating-whatsapp" href="https://wa.me/201131437252" target="_blank" rel="noopener noreferrer" aria-label="Contact Elsherif Store on WhatsApp">WhatsApp</a>
-    <a class="floating-facebook" href="https://www.facebook.com/share/19jTVmtaGX/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Open Elsherif Store on Facebook">Facebook</a>
+
+  <div class="floating-contact" aria-label="تواصل سريع">
+    <a class="floating-whatsapp" href="https://wa.me/201131437252" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M12.03 2C6.52 2 2.04 6.35 2.04 11.7c0 1.7.46 3.36 1.34 4.82L2 22l5.68-1.42a10.26 10.26 0 0 0 4.35.98c5.51 0 9.99-4.35 9.99-9.7S17.54 2 12.03 2Zm0 17.9c-1.44 0-2.84-.37-4.06-1.08l-.29-.17-3.37.84.82-3.2-.19-.31a8.02 8.02 0 0 1-1.25-4.28c0-4.43 3.74-8.04 8.34-8.04 4.6 0 8.34 3.61 8.34 8.04 0 4.6-3.66 8.2-8.34 8.2Zm4.57-6.02c-.25-.12-1.48-.71-1.71-.79-.23-.08-.4-.12-.57.12-.17.24-.65.79-.8.95-.15.16-.29.18-.54.06-.25-.12-1.06-.38-2.02-1.2-.75-.65-1.25-1.45-1.4-1.69-.15-.24-.02-.37.11-.49.12-.11.25-.29.37-.43.13-.14.17-.24.25-.4.08-.16.04-.3-.02-.43-.06-.12-.57-1.33-.78-1.82-.2-.47-.41-.4-.57-.41h-.49c-.17 0-.44.06-.67.3-.23.24-.88.83-.88 2.03 0 1.2.9 2.36 1.03 2.52.13.16 1.77 2.61 4.29 3.66.6.25 1.07.4 1.43.51.6.19 1.15.16 1.58.1.48-.07 1.48-.58 1.69-1.15.21-.57.21-1.06.15-1.15-.06-.1-.23-.16-.48-.28Z"/>
+      </svg>
+      <span class="floating-label">واتساب</span>
+    </a>
+    <a class="floating-facebook" href="https://www.facebook.com/share/19jTVmtaGX/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="صفحة فيسبوك">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.92 3.78-3.92 1.1 0 2.24.2 2.24.2v2.48H15.2c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22C18.34 21.24 22 17.08 22 12.06Z"/>
+      </svg>
+      <span class="floating-label">فيسبوك</span>
+    </a>
   </div>
 
   <script>
     const secretInput = document.getElementById('secret');
+    const codeCardEl = document.getElementById('code-card');
     const codeEl = document.getElementById('code');
     const statusEl = document.getElementById('status');
-    const timerEl = document.getElementById('timer');
     const timerDisplayEl = document.getElementById('timer-display');
     const timerLabelEl = document.getElementById('timer-label');
     const pasteBtn = document.getElementById('paste');
     const toggleBtn = document.getElementById('toggle');
     const clearBtn = document.getElementById('clear');
     const copyCodeBtn = document.getElementById('copy-code');
+    const copyLabelEl = document.getElementById('copy-label');
+    const copyIconEl = document.getElementById('copy-icon');
 
     let latestCode = '';
+    let copyResetTimeout = null;
+
+    const COPY_ICON_SVG = '<rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"/>';
+    const CHECK_ICON_SVG = '<path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
 
     function cleanSecret(value) {
       return value.replace(/\s+/g, '').replace(/-/g, '').toUpperCase();
     }
 
+    function formatCode(code) {
+      return code.length === 6 ? `${code.slice(0, 3)} ${code.slice(3)}` : code;
+    }
+
     function getSecretFromPath() {
       const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
-      if (!path) {
+      if (!path || /\.html?$/i.test(path)) {
         return '';
       }
 
@@ -1232,6 +1182,9 @@
     }
 
     function replacePathWithCleanSecret(secret) {
+      if (window.location.protocol === 'file:') {
+        return;
+      }
       const cleaned = cleanSecret(secret).toLowerCase();
       const cleanPath = cleaned ? `/${cleaned}` : '/';
       window.history.replaceState(null, '', `${cleanPath}${window.location.search}${window.location.hash}`);
@@ -1293,43 +1246,74 @@
       return String(binary % 1000000).padStart(6, '0');
     }
 
-    function setMessage(message, isError = false) {
+    function setMessage(message, type = 'normal') {
       statusEl.textContent = message;
-      statusEl.classList.toggle('error', isError);
+      statusEl.classList.toggle('error', type === 'error');
+      statusEl.classList.toggle('success', type === 'success');
+    }
+
+    function setIdleTimer() {
+      timerDisplayEl.classList.add('is-idle');
+      timerDisplayEl.classList.remove('is-ending');
+      timerDisplayEl.style.setProperty('--progress', '0%');
+      timerDisplayEl.style.setProperty('--timer-color', '#00d8ff');
+      codeCardEl.classList.remove('has-code');
+    }
+
+    function resetCopyFeedback() {
+      if (copyResetTimeout) {
+        clearTimeout(copyResetTimeout);
+        copyResetTimeout = null;
+      }
+      copyCodeBtn.classList.remove('is-copied');
+      codeCardEl.classList.remove('just-copied');
+      copyLabelEl.textContent = 'نسخ الكود';
+      copyIconEl.innerHTML = COPY_ICON_SVG;
     }
 
     async function updateCode() {
       const secret = secretInput.value;
-      const seconds = Math.floor(Date.now() / 1000);
-      const remaining = 30 - (seconds % 30);
-      const progress = (remaining / 30) * 100;
-      const timerColor = remaining <= 7 ? '#ff3b6b' : remaining <= 14 ? '#f59e0b' : '#00d8ff';
-      timerDisplayEl.style.setProperty('--progress', `${progress}%`);
-      timerDisplayEl.style.setProperty('--timer-color', timerColor);
-      timerDisplayEl.classList.toggle('is-ending', remaining <= 5);
-      timerLabelEl.textContent = `${remaining}s`;
 
       if (!secret.trim()) {
         latestCode = '';
         codeEl.textContent = 'اكتب المفتاح لعرض الكود';
         codeEl.classList.add('empty');
         copyCodeBtn.disabled = true;
+        setIdleTimer();
+        resetCopyFeedback();
         setMessage('الكود بيتولد على جهازك فقط. المفتاح لا يتم إرساله لأي سيرفر.');
         return;
       }
 
       try {
         latestCode = await generateTotp(secret);
-        codeEl.textContent = latestCode;
+        const seconds = Math.floor(Date.now() / 1000);
+        const remaining = 30 - (seconds % 30);
+        const progress = (remaining / 30) * 100;
+        const timerColor = remaining <= 7 ? '#ff4d6d' : remaining <= 14 ? '#f59e0b' : '#00d8ff';
+
+        timerDisplayEl.classList.remove('is-idle');
+        timerDisplayEl.style.setProperty('--progress', `${progress}%`);
+        timerDisplayEl.style.setProperty('--timer-color', timerColor);
+        timerDisplayEl.classList.toggle('is-ending', remaining <= 5);
+        timerLabelEl.textContent = `${remaining}s`;
+
+        codeEl.textContent = formatCode(latestCode);
         codeEl.classList.remove('empty');
+        codeCardEl.classList.add('has-code');
         copyCodeBtn.disabled = false;
-        setMessage(`الكود الجديد خلال ${remaining} ثانية. استخدم زر نسخ الكود.`);
+
+        if (!copyResetTimeout) {
+          setMessage(`الكود الجديد خلال ${remaining} ثانية — اضغط على الكود أو زر النسخ.`);
+        }
       } catch (error) {
         latestCode = '';
         codeEl.textContent = 'المفتاح غير صحيح';
         codeEl.classList.add('empty');
         copyCodeBtn.disabled = true;
-        setMessage(error.message || 'استخدم مفتاح Base32 صحيح.', true);
+        setIdleTimer();
+        resetCopyFeedback();
+        setMessage(error.message || 'استخدم مفتاح Base32 صحيح.', 'error');
       }
     }
 
@@ -1337,8 +1321,24 @@
       if (!latestCode) {
         return;
       }
-      await navigator.clipboard.writeText(latestCode);
-      setMessage('تم نسخ الكود.');
+      try {
+        await navigator.clipboard.writeText(latestCode);
+        copyCodeBtn.classList.add('is-copied');
+        codeCardEl.classList.add('just-copied');
+        copyLabelEl.textContent = 'تم النسخ';
+        copyIconEl.innerHTML = CHECK_ICON_SVG;
+        setMessage('تم نسخ الكود بنجاح.', 'success');
+
+        if (copyResetTimeout) {
+          clearTimeout(copyResetTimeout);
+        }
+        copyResetTimeout = setTimeout(() => {
+          resetCopyFeedback();
+          updateCode();
+        }, 2000);
+      } catch {
+        setMessage('تعذر النسخ التلقائي — انسخ الكود يدويًا.', 'error');
+      }
     }
 
     pasteBtn.addEventListener('click', async () => {
@@ -1346,19 +1346,21 @@
         secretInput.value = cleanSecret(await navigator.clipboard.readText());
         await updateCode();
         secretInput.focus();
-      } catch (error) {
-        setMessage('يجب السماح بالوصول للحافظة لاستخدام اللصق التلقائي.', true);
+      } catch {
+        setMessage('يجب السماح بالوصول للحافظة لاستخدام اللصق التلقائي.', 'error');
       }
     });
 
     toggleBtn.addEventListener('click', () => {
       const showing = secretInput.type === 'text';
       secretInput.type = showing ? 'password' : 'text';
-      toggleBtn.textContent = showing ? 'إظهار' : 'إخفاء';
+      toggleBtn.textContent = showing ? 'إظهار المفتاح' : 'إخفاء المفتاح';
     });
 
     clearBtn.addEventListener('click', () => {
       secretInput.value = '';
+      secretInput.type = 'password';
+      toggleBtn.textContent = 'إظهار المفتاح';
       replacePathWithCleanSecret('');
       secretInput.focus();
       updateCode();
@@ -1372,11 +1374,13 @@
       secretInput.setSelectionRange(nextPosition, nextPosition);
       updateCode();
     });
+
     copyCodeBtn.addEventListener('click', (event) => {
       event.stopPropagation();
       copyCode();
     });
-    document.querySelector('.code-card').addEventListener('click', copyCode);
+
+    codeCardEl.addEventListener('click', copyCode);
 
     const pathSecret = getSecretFromPath();
     if (pathSecret) {
